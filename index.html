@@ -1,0 +1,1559 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMTECH — Home & Interactive E-Learning Platform</title>
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("lumina-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+          }
+        }
+      }
+    };
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#FAFAFA] dark:bg-[#060813] text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+
+  <div class="fixed inset-0 -z-10 pointer-events-none opacity-[0.5] bg-dot-grid"></div>
+
+ 
+  <header id="navbar" class="sticky top-0 z-40 w-full transition-all duration-300 bg-white/80 dark:bg-[#060813]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <div id="scroll-progress-bar" class="h-[2.5px] bg-gradient-to-r from-indigo-600 via-violet-500 to-fuchsia-500 w-0 transition-[width] duration-75"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 group-hover:rotate-3 transition-transform duration-300">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">SomTech Academy</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#home" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Home</a>
+          <a href="#courses" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Courses</a>
+          <a href="#features" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Mentors</a>
+          <a href="#outcomes" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Outcomes</a>
+          <a href="#pricing" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Pricing</a>
+          <a href="contact.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2.5">
+          <button onclick="openSearchModal()" class="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-lg transition-all">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400"></i>
+            <span>Search...</span>
+            <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-300 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700">⌘K</kbd>
+          </button>
+
+          <button onclick="toggleTheme()" id="theme-toggle-btn" aria-label="Toggle light and dark mode" title="Toggle Light / Dark Mode" class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200/80 dark:hover:bg-slate-700/90 border border-slate-200/90 dark:border-slate-700">
+            <span id="theme-icon-wrap" class="theme-icon-swap flex items-center justify-center text-amber-500 dark:text-indigo-400">
+              <i data-lucide="sun" id="theme-icon" class="w-4 h-4"></i>
+            </span>
+            <span id="theme-label" class="hidden xl:inline">Light</span>
+          </button>
+
+          <button onclick="openAuthModal('login')" class="px-3.5 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors">
+            Log in
+          </button>
+
+          <button onclick="openAuthModal('trial')" class="btn-shimmer px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm shadow-indigo-600/25">
+            Start Free Trial
+          </button>
+        </div>
+
+        <!-- Mobile Actions: Theme Toggle, Search, Menu -->
+        <div class="flex md:hidden items-center gap-1.5">
+          <button onclick="toggleTheme()" aria-label="Toggle theme" class="theme-toggle-btn p-2 text-amber-500 dark:text-indigo-400 bg-slate-100 dark:bg-slate-800 rounded-lg border border-slate-200/80 dark:border-slate-700">
+            <i data-lucide="sun" id="mobile-theme-icon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openSearchModal()" aria-label="Search courses" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Toggle menu" class="p-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg">
+            <i data-lucide="menu" id="mobile-menu-icon" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-[#0D1120] border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-5 space-y-3">
+      <a href="#home" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600">Home</a>
+      <a href="#courses" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600">Courses</a>
+      <a href="#features" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600">Mentors</a>
+      <a href="#outcomes" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600">Outcomes</a>
+      <a href="#pricing" onclick="closeMobileMenu()" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600">Pricing</a>
+      <div class="pt-2 flex flex-col gap-2 border-t border-slate-100 dark:border-slate-800">
+        <button onclick="closeMobileMenu(); openAuthModal('login')" class="w-full py-2.5 text-center text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl">
+          Log in
+        </button>
+        <button onclick="closeMobileMenu(); openAuthModal('trial')" class="btn-shimmer w-full py-2.5 text-center text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm">
+          Start Free Trial
+        </button>
+      </div>
+    </div>
+  </header>
+
+ 
+  <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-24 overflow-hidden">
+    <div class="absolute -top-10 left-1/3 w-[680px] h-[440px] bg-gradient-to-tr from-indigo-500/15 via-violet-500/15 to-amber-400/10 dark:from-indigo-600/20 dark:via-violet-600/20 dark:to-fuchsia-600/10 rounded-full blur-3xl -z-10 pointer-events-none animate-float-slow"></div>
+    <div class="absolute top-32 right-10 w-[360px] h-[360px] bg-fuchsia-400/10 dark:bg-indigo-500/15 rounded-full blur-3xl -z-10 pointer-events-none animate-float-delayed"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-6 text-left">
+          <a href="#home-overview" class="reveal-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900/90 border border-indigo-200/80 dark:border-indigo-500/30 shadow-xs hover:border-indigo-400 transition-all mb-6 group">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600 dark:bg-indigo-400"></span>
+            </span>
+            <span class="text-xs font-semibold text-indigo-700 dark:text-indigo-300 tracking-wide">Welcome to Lumina Home • 2026 Cohorts Open</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+
+          <h1 class="reveal-up delay-75 font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-slate-900 dark:text-white tracking-tight leading-[1.12] mb-6">
+            Master in-demand <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 animate-gradient-text">tech & design skills</span> with real-world projects.
+          </h1>
+
+          <p class="reveal-up delay-150 text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-xl">
+            Skip passive video lectures. Build production-grade UI systems, full-stack apps, and AI workflows guided 1-on-1 by senior mentors from Stripe, Linear, and Figma.
+          </p>
+
+          <div class="reveal-up delay-225 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+            <a href="#courses" class="btn-shimmer animate-pulse-ring inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-lg shadow-indigo-600/25">
+              <span>Explore Courses</span>
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </a>
+            <button onclick="openDemoModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700 hover:border-slate-300 rounded-xl shadow-xs hover:-translate-y-0.5 transition-all group">
+              <span class="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-indigo-600 dark:fill-indigo-400 ml-0.5"></i>
+              </span>
+              <span>Watch Platform Demo</span>
+            </button>
+          </div>
+
+          <div class="reveal-up delay-300 flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+            <div class="flex -space-x-2.5">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/4f46e5/ffffff?text=A'" alt="Learner" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 hover:-translate-y-1 transition-transform" />
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/7c3aed/ffffff?text=B'" alt="Learner" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 hover:-translate-y-1 transition-transform" />
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/059669/ffffff?text=C'" alt="Learner" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 hover:-translate-y-1 transition-transform" />
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/d97706/ffffff?text=D'" alt="Learner" class="w-9 h-9 rounded-full object-cover ring-2 ring-white dark:ring-slate-900 hover:-translate-y-1 transition-transform" />
+              <div class="w-9 h-9 rounded-full bg-indigo-50 dark:bg-indigo-950 border-2 border-white dark:border-slate-900 flex items-center justify-center text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                +48k
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              <div class="flex items-center gap-1 text-amber-500 mb-0.5">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                <span class="font-bold text-slate-900 dark:text-white ml-1">4.9/5</span>
+              </div>
+              <p><span class="font-semibold text-slate-900 dark:text-white">48,000+ learners</span> advancing their careers</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative hero-tilt-wrapper reveal-scale delay-150">
+          <div class="hidden sm:flex items-center gap-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-xl shadow-slate-900/5 rounded-2xl p-3.5 absolute -top-6 -right-4 z-20 animate-float-slow">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-900 dark:text-white">Certificate Earned!</span>
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Design Systems Architecture • Verified</p>
+            </div>
+          </div>
+
+          <div id="hero-tilt-card" class="hero-tilt-card bg-white dark:bg-[#0D1120] rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl shadow-indigo-950/10 dark:shadow-black/50 overflow-hidden relative z-10">
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-none">Track: Product Design Systems 2.0</span>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-100 dark:border-indigo-500/30">
+                <i data-lucide="cpu" class="w-3 h-3"></i> Interactive Lab
+              </span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div id="hero-player-screen" class="relative rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-5 sm:p-6 text-white overflow-hidden aspect-[16/9] flex flex-col justify-between border border-slate-800 shadow-inner">
+                <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+                <div class="relative z-10 flex items-center justify-between">
+                  <span id="hero-lesson-badge" class="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md text-[11px] font-semibold text-indigo-200 border border-white/10">
+                    Module 01 • Token Architecture
+                  </span>
+                  <span id="hero-lesson-time" class="text-xs font-mono text-slate-300 bg-black/30 px-2 py-0.5 rounded">
+                    08:42 / 14:20
+                  </span>
+                </div>
+
+                <div id="hero-lesson-visual" class="relative z-10 my-auto flex flex-col items-center text-center px-2 transition-all duration-300">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center mb-3 backdrop-blur-sm">
+                    <i data-lucide="layers" class="w-6 h-6 text-indigo-300"></i>
+                  </div>
+                  <h3 id="hero-lesson-title" class="font-display font-bold text-base sm:text-lg text-white mb-1">
+                    Multi-Brand Semantic Color Tokens
+                  </h3>
+                  <p id="hero-lesson-desc" class="text-xs text-slate-300 max-w-sm">
+                    Building dark/light theme parity with Figma Variables & Tailwind CSS tokens.
+                  </p>
+                </div>
+
+                <div class="relative z-10 space-y-2">
+                  <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                    <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-indigo-400 via-violet-400 to-fuchsia-400 rounded-full transition-all duration-700" style="width: 62%;"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-300">
+                    <button onclick="toggleHeroPlay()" id="hero-play-btn" class="flex items-center gap-1.5 font-medium text-white hover:text-indigo-300 transition-colors">
+                      <i data-lucide="pause-circle" class="w-4 h-4 text-indigo-400"></i>
+                      <span id="hero-play-text">Playing Preview</span>
+                    </button>
+                    <span>HD 1080p • Interactive Code Sandbox</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Up Next in Curriculum</span>
+                  <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 rounded-md">68% Completed</span>
+                </div>
+
+                <div class="space-y-2" id="hero-lesson-list">
+                  <button onclick="selectHeroLesson(0)" class="hero-lesson-item w-full flex items-center justify-between p-3 rounded-xl border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50/70 dark:bg-indigo-500/10 text-left transition-all">
+                    <div class="flex items-center gap-3">
+                      <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shrink-0">01</div>
+                      <div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">Multi-Brand Semantic Color Tokens</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Figma Variables + CSS Custom Properties</p>
+                      </div>
+                    </div>
+                    <span class="text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0">Active</span>
+                  </button>
+
+                  <button onclick="selectHeroLesson(1)" class="hero-lesson-item w-full flex items-center justify-between p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-left transition-all">
+                    <div class="flex items-center gap-3">
+                      <div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">02</div>
+                      <div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">Accessible Component API Design</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">ARIA patterns, focus rings & keyboard traps</p>
+                      </div>
+                    </div>
+                    <span class="text-xs text-slate-400 shrink-0">12:15</span>
+                  </button>
+
+                  <button onclick="selectHeroLesson(2)" class="hero-lesson-item w-full flex items-center justify-between p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-left transition-all">
+                    <div class="flex items-center gap-3">
+                      <div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-bold shrink-0">03</div>
+                      <div>
+                        <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">Micro-Interactions & Spring Physics</p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">Choreographing 60fps tactile feedback</p>
+                      </div>
+                    </div>
+                    <span class="text-xs text-slate-400 shrink-0">16:40</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700/80 shadow-lg rounded-2xl px-4 py-3 absolute -bottom-5 -left-6 z-20 animate-float-delayed">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 flex items-center justify-center text-amber-500">
+              <i data-lucide="flame" class="w-5 h-5 fill-amber-500"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">14-Day Learning Streak</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Top 5% of cohort this week</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="home-overview" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up rounded-[2rem] bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-xl shadow-slate-900/5 dark:shadow-black/40">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-slate-200/80 dark:border-slate-800">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i> Home Learning Hub
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
+              Your roadmap from curiosity to shipped portfolio
+            </h2>
+          </div>
+
+          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+            <button onclick="switchHomeTab(0)" class="home-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition-all">
+              01. Interactive Labs
+            </button>
+            <button onclick="switchHomeTab(1)" class="home-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              02. Mentor Critiques
+            </button>
+            <button onclick="switchHomeTab(2)" class="home-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+              03. Career Launchpad
+            </button>
+          </div>
+        </div>
+
+        <div id="home-tab-stage" class="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-300">
+          <div class="lg:col-span-7 space-y-4">
+            <span id="home-stage-badge" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">
+              Step 1 • Build Inside Live Sandboxes
+            </span>
+            <h3 id="home-stage-title" class="font-display font-bold text-2xl text-slate-900 dark:text-white">
+              Test design tokens, UI motion, and code directly in your browser
+            </h3>
+            <p id="home-stage-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Every lesson opens an instant interactive canvas so you apply concepts as soon as you learn them—no local setup friction or blank-page paralysis.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a href="#courses" class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700">
+                <span>Browse Tracks</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <button onclick="openDemoModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <span>See Live Demo</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div id="home-stage-card" class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 border border-slate-800 shadow-lg transition-all duration-300">
+              <div class="flex items-center justify-between text-xs text-indigo-300 font-semibold mb-4">
+                <span id="home-stage-metric-label">Weekly Build Velocity</span>
+                <span id="home-stage-metric-val" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">+42% vs Cohort Avg</span>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-300">Hands-on Lab Completion</span>
+                  <span id="home-stage-bar-text" class="font-mono font-bold text-white">88%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="home-stage-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-400 via-violet-400 to-fuchsia-400 transition-all duration-500" style="width: 88%;"></div>
+                </div>
+                <p id="home-stage-footnote" class="text-[11px] text-slate-400 pt-2">
+                  Includes starter templates, accessibility checklists, and instant preview links.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section class="py-10 border-y border-slate-200/70 dark:border-slate-800/80 bg-white/70 dark:bg-[#0D1120]/70 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-7">
+        Graduates & teams learning from top product organizations
+      </p>
+      <div class="marquee-wrapper overflow-hidden">
+        <div class="marquee-track flex items-center gap-16 opacity-65 dark:opacity-75 hover:opacity-100 transition-opacity">
+          <div class="flex items-center gap-16 shrink-0 text-slate-800 dark:text-slate-200">
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2L2 20h20L12 2z"/></svg>
+              <span>Veloce</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M5 19L19 5"/></svg>
+              <span>Linearity</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-extrabold text-xl tracking-tight">
+              <span>raycast</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="3.5"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+              <span>Draftly</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 16V8l6 8V8"/></svg>
+              <span>Notate</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M4 2h16v7h-8l8 7H4v-7h8L4 2zm0 14h8v6l-8-6z"/></svg>
+              <span>Kinetix</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-16 shrink-0 text-slate-800 dark:text-slate-200" aria-hidden="true">
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2L2 20h20L12 2z"/></svg>
+              <span>Veloce</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M5 19L19 5"/></svg>
+              <span>Linearity</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-extrabold text-xl tracking-tight">
+              <span>raycast</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="3.5"/><rect x="3" y="14" width="7" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+              <span>Draftly</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 16V8l6 8V8"/></svg>
+              <span>Notate</span>
+            </div>
+            <div class="flex items-center gap-2 font-display font-bold text-lg">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M4 2h16v7h-8l8 7H4v-7h8L4 2zm0 14h8v6l-8-6z"/></svg>
+              <span>Kinetix</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="courses" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Curated Curriculum</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+            Explore industry-vetted tracks
+          </h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-xl text-sm sm:text-base">
+            Every course includes hands-on Figma/GitHub repositories, automated feedback, and a verified portfolio capstone.
+          </p>
+        </div>
+
+        <div id="category-filters" class="relative inline-flex flex-wrap items-center gap-1 p-1.5 bg-white dark:bg-[#0D1120] rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-2xs">
+          <div id="filter-gliding-pill" class="gliding-pill absolute top-1.5 left-1.5 h-[calc(100%-12px)] bg-slate-900 dark:bg-indigo-600 rounded-xl shadow-xs pointer-events-none hidden sm:block"></div>
+          <button data-filter="all" class="filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white transition-colors duration-200">
+            All Tracks
+          </button>
+          <button data-filter="design" class="filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-200">
+            UI/UX Design
+          </button>
+          <button data-filter="dev" class="filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-200">
+            Full-Stack Dev
+          </button>
+          <button data-filter="ai" class="filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-200">
+            Data & AI
+          </button>
+          <button data-filter="product" class="filter-btn relative z-10 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors duration-200">
+            Product Management
+          </button>
+        </div>
+      </div>
+
+      <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 transition-opacity duration-200"></div>
+    </div>
+  </section>
+
+ 
+  <section id="features" class="py-20 lg:py-28 bg-white dark:bg-[#0D1120] border-y border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up text-center max-w-2xl mx-auto mb-16">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Why Lumina</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+          Engineered for deep skill retention, not passive watching
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+          We pair structured project milestones with human mentorship and smart habit loops so you actually finish and ship.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="spotlight-card reveal-up md:col-span-2 rounded-3xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-7 sm:p-8 flex flex-col justify-between overflow-hidden">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-5 shadow-md shadow-indigo-600/20">
+              <i data-lucide="message-square-code" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Live Mentor Feedback & Code/Design Reviews</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm max-w-lg mb-6">
+              Submit pull requests or Figma prototypes and receive line-by-line critiques on architecture, accessibility, and UX polish within 24 hours.
+            </p>
+          </div>
+          <div class="relative z-10 rounded-2xl bg-white dark:bg-[#060813] border border-slate-200/90 dark:border-slate-800 p-4 shadow-2xs">
+            <div class="flex items-start gap-3">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/1e293b/ffffff?text=M'" alt="Mentor" class="w-9 h-9 rounded-full object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-900 dark:text-white">Marcus Vance <span class="font-normal text-slate-400">• Staff Design Engineer</span></span>
+                  <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/15 px-2 py-0.5 rounded-full">Reviewed 14m ago</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
+                  "Love how you separated primitive surface tokens from semantic status aliases. Consider adding a <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded text-indigo-600 dark:text-indigo-400 font-mono text-[11px]">focus-visible</code> ring offset so high-contrast users can trace modal triggers cleanly."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up delay-75 rounded-3xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center mb-5 shadow-md shadow-violet-600/20">
+              <i data-lucide="calendar-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">1-on-1 Office Hours</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6">
+              Book focused 30-minute video sessions for portfolio teardowns, system design mocks, and career roadmapping.
+            </p>
+          </div>
+          <div class="relative z-10 rounded-2xl bg-white dark:bg-[#060813] border border-slate-200/90 dark:border-slate-800 p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-slate-800 dark:text-slate-100">Thursday • Portfolio Review</span>
+              <span class="text-indigo-600 dark:text-indigo-400 font-semibold">Confirmed</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+              <span>10:30 AM – 11:00 AM EST • 1:1 Video</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up rounded-3xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-7 sm:p-8 flex flex-col justify-between">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-5 shadow-md shadow-emerald-600/20">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Verified Credentials</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6">
+              Earn shareable certificates backed by live deployed projects and recruiter-verifiable skill transcripts.
+            </p>
+          </div>
+          <div class="relative z-10 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 flex items-center justify-between border border-slate-800">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-indigo-300 font-semibold">Credential ID #LM-9042</p>
+              <p class="text-xs font-bold mt-0.5">Full-Stack AI Systems</p>
+            </div>
+            <i data-lucide="badge-check" class="w-6 h-6 text-emerald-400"></i>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up delay-150 md:col-span-2 rounded-3xl bg-slate-50/90 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="relative z-10 max-w-md">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-5 shadow-md shadow-amber-500/20">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Daily Sprint Streaks & Smart Pace</h3>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">
+              25-minute daily build sprints keep momentum high without burnout. Track weekly milestones and pick up right where you left off.
+            </p>
+          </div>
+          <div class="relative z-10 w-full sm:w-auto bg-white dark:bg-[#060813] rounded-2xl border border-slate-200/90 dark:border-slate-800 p-4 min-w-[240px]">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 mb-3">
+              <span>This Week's Sprints</span>
+              <span class="text-amber-600 dark:text-amber-400">5 / 5 Done</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold">
+              <div class="py-2 rounded-lg bg-indigo-600 text-white">M</div>
+              <div class="py-2 rounded-lg bg-indigo-600 text-white">T</div>
+              <div class="py-2 rounded-lg bg-indigo-600 text-white">W</div>
+              <div class="py-2 rounded-lg bg-indigo-600 text-white">T</div>
+              <div class="py-2 rounded-lg bg-indigo-600 text-white">F</div>
+              <div class="py-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">S</div>
+              <div class="py-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-400">S</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="outcomes" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
+        <div class="spotlight-card reveal-up rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-2xs">
+          <p class="font-display font-extrabold text-4xl text-indigo-600 dark:text-indigo-400" data-counter="94" data-suffix="%">0%</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Course & Capstone Completion</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Compared to ~12% industry average</p>
+        </div>
+        <div class="spotlight-card reveal-up delay-75 rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-2xs">
+          <p class="font-display font-extrabold text-4xl text-slate-900 dark:text-white">3.4<span class="text-indigo-600 dark:text-indigo-400">x</span></p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Faster Portfolio Readiness</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ship 3–5 real-world case studies in 10 weeks</p>
+        </div>
+        <div class="spotlight-card reveal-up delay-150 rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-6 text-center shadow-2xs">
+          <p class="font-display font-extrabold text-4xl text-indigo-600 dark:text-indigo-400" data-counter="120" data-suffix="+">0+</p>
+          <p class="text-sm font-semibold text-slate-900 dark:text-white mt-1">Hiring Partner Network</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Direct referrals & portfolio spotlights</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="spotlight-card reveal-up rounded-3xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-7 flex flex-col justify-between shadow-2xs">
+          <div class="relative z-10">
+            <div class="flex items-center gap-1 text-amber-400 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-6">
+              "The Design Systems track completely changed how I present my work. My mentor helped me structure Figma tokens and React primitives—I landed a Product Designer role six weeks after graduating."
+            </p>
+          </div>
+          <div class="relative z-10 flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/4f46e5/ffffff?text=H'" alt="Hannah Kim" class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Hannah Kim</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Product Designer at Linearity</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up delay-75 rounded-3xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-7 flex flex-col justify-between shadow-2xs">
+          <div class="relative z-10">
+            <div class="flex items-center gap-1 text-amber-400 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-6">
+              "Instead of watching 40 hours of outdated tutorials, I built an end-to-end RAG search app with streaming responses and auth. Hiring managers immediately asked to walk through my repo."
+            </p>
+          </div>
+          <div class="relative z-10 flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/0f172a/ffffff?text=D'" alt="Devon Brooks" class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Devon Brooks</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Full-Stack Engineer at Veloce</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up delay-150 rounded-3xl bg-white dark:bg-[#0D1120] border border-slate-200/80 dark:border-slate-800 p-7 flex flex-col justify-between shadow-2xs">
+          <div class="relative z-10">
+            <div class="flex items-center gap-1 text-amber-400 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            </div>
+            <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-6">
+              "Transitioning from operations into Product Management felt overwhelming until Lumina's structured PRDs, experiment frameworks, and mock product-sense sessions gave me clarity and confidence."
+            </p>
+          </div>
+          <div class="relative z-10 flex items-center gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80" onerror="this.src='https://placehold.co/100x100/7c3aed/ffffff?text=P'" alt="Priya Nair" class="w-10 h-10 rounded-full object-cover" />
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Priya Nair</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Associate PM at Draftly</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="pricing" class="py-20 lg:py-28 bg-white dark:bg-[#0D1120] border-y border-slate-200/70 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Transparent Pricing</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+          Invest in skills that compound
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+          Start with a free 7-day trial. Cancel or switch plans anytime in one click.
+        </p>
+
+        <div class="mt-7 inline-flex items-center gap-3 bg-slate-100 dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+          <button onclick="setBilling('monthly')" id="btn-monthly" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs transition-all">
+            Monthly
+          </button>
+          <button onclick="setBilling('annual')" id="btn-annual" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2">
+            <span>Annual</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 rounded-full">
+              Save 30%
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Starter Plan -->
+        <div class="spotlight-card reveal-up rounded-3xl bg-slate-50/70 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 p-8 flex flex-col justify-between">
+          <div class="relative z-10">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Starter</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Self-paced lessons & sandbox labs</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span id="price-starter" class="font-display font-extrabold text-4xl text-slate-900 dark:text-white transition-all">$29</span>
+              <span class="text-sm text-slate-500 dark:text-slate-400">/ month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Access to 18 core courses</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Interactive browser sandboxes</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Course completion certificates</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Community Discord access</span></li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('trial', 'Starter')" class="relative z-10 mt-8 w-full py-3 px-4 rounded-xl text-sm font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+            Start Starter Trial
+          </button>
+        </div>
+
+        <div class="reveal-up delay-75 pro-card-border p-[2px] rounded-3xl shadow-xl shadow-indigo-600/15">
+          <div class="h-full w-full rounded-[22px] bg-slate-900 dark:bg-[#060813] text-white p-8 flex flex-col justify-between relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-bold text-lg text-white">Pro Learner</h3>
+                <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 rounded-full">
+                  Most Popular
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">Unlimited tracks, mentor reviews & career prep</p>
+              <div class="mt-6 flex items-baseline gap-1">
+                <span id="price-pro" class="font-display font-extrabold text-4xl text-white transition-all">$59</span>
+                <span class="text-sm text-slate-400">/ month</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-300">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i><span>Everything in Starter + all career tracks</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i><span>Unlimited async code & UI critiques</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i><span>2 monthly 1-on-1 mentor sessions</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-400 shrink-0"></i><span>Verified capstone & hiring directory</span></li>
+              </ul>
+            </div>
+            <button onclick="openAuthModal('trial', 'Pro Learner')" class="btn-shimmer relative z-10 mt-8 w-full py-3.5 px-4 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30">
+              Start 7-Day Free Trial
+            </button>
+          </div>
+        </div>
+
+        <div class="spotlight-card reveal-up delay-150 rounded-3xl bg-slate-50/70 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 p-8 flex flex-col justify-between">
+          <div class="relative z-10">
+            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Teams</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Upskill product, design & engineering squads</p>
+            <div class="mt-6 flex items-baseline gap-1">
+              <span id="price-teams" class="font-display font-extrabold text-4xl text-slate-900 dark:text-white transition-all">$99</span>
+              <span class="text-sm text-slate-500 dark:text-slate-400">/ seat / month</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>All Pro Learner features for your team</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Custom learning paths & team analytics</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>Dedicated workshops & office hours</span></li>
+              <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>SSO, invoicing & priority support</span></li>
+            </ul>
+          </div>
+          <button onclick="openAuthModal('trial', 'Teams')" class="relative z-10 mt-8 w-full py-3 px-4 rounded-xl text-sm font-semibold text-slate-800 dark:text-white bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all">
+            Start Team Trial
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <section id="faq" class="py-20 lg:py-28">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal-up text-center mb-12">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">FAQ</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-tight">
+          Frequently asked questions
+        </h2>
+      </div>
+
+      <div class="space-y-3.5" id="faq-list">
+        <div class="faq-item reveal-up rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 px-6 py-4">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+            <span>How do mentor reviews and 1-on-1 sessions work?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Whenever you complete a project milestone, share your Figma link or GitHub pull request. A senior practitioner in your track reviews it asynchronously with actionable notes, and Pro learners can book 1-on-1 video calls for live feedback.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-up delay-75 rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 px-6 py-4">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+            <span>Do I need prior experience before joining a track?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Each course clearly lists its level (Beginner, Intermediate, or Advanced). Foundational modules start from core principles and ramp up to production patterns so you never feel lost.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-up delay-150 rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 px-6 py-4">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+            <span>Can I switch between monthly and annual billing later?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Yes. You can upgrade, downgrade, or switch between monthly and annual billing anytime from your account settings, with prorated adjustments handled automatically.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal-up delay-225 rounded-2xl bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 px-6 py-4">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between gap-4 text-left font-semibold text-sm sm:text-base text-slate-900 dark:text-white">
+            <span>Are certificates recognized by employers?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0"></i>
+          </button>
+          <div class="faq-content">
+            <div class="faq-inner">
+              <p class="pt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Every Lumina credential includes a unique verification URL linking directly to your shipped projects, architecture notes, and mentor sign-off—giving hiring teams real proof of ability beyond a completion badge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ 
+  <footer class="bg-slate-950 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/90">
+        <div class="lg:col-span-4">
+          <a href="#home" class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 12L20 7.5M12 12V21M12 12L4 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-tight text-white">Lumina</span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-xs leading-relaxed">
+            Hands-on project learning, real mentor critiques, and career-ready tracks in product design, engineering, and AI.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-sm">
+          <p class="font-display font-bold text-white mb-3">Platform</p>
+          <a href="#home" class="block text-slate-400 hover:text-white transition-colors">Home</a>
+          <a href="#courses" class="block text-slate-400 hover:text-white transition-colors">Courses</a>
+          <a href="#features" class="block text-slate-400 hover:text-white transition-colors">Mentors</a>
+          <a href="#outcomes" class="block text-slate-400 hover:text-white transition-colors">Outcomes</a>
+          <a href="#pricing" class="block text-slate-400 hover:text-white transition-colors">Pricing</a>
+        </div>
+
+        <div class="lg:col-span-2 space-y-2.5 text-sm">
+          <p class="font-display font-bold text-white mb-3">Resources</p>
+          <a href="#faq" class="block text-slate-400 hover:text-white transition-colors">FAQ</a>
+          <button onclick="openSearchModal()" class="block text-slate-400 hover:text-white transition-colors text-left">Course Search</button>
+          <button onclick="openDemoModal()" class="block text-slate-400 hover:text-white transition-colors text-left">Platform Demo</button>
+        </div>
+
+        <div class="lg:col-span-4">
+          <p class="font-display font-bold text-white text-sm mb-2">Weekly Craft & Career Notes</p>
+          <p class="text-xs text-slate-400 mb-4">Get one practical design/engineering breakdown and project prompt every Tuesday.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="you@domain.com" class="flex-1 px-3.5 py-2.5 text-sm bg-slate-900 border border-slate-800 rounded-xl text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500" />
+            <button type="submit" class="btn-shimmer px-4 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl">
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletter-msg" class="text-xs text-emerald-400 mt-2 hidden"></p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Lumina Learning Inc. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-slate-300 transition-colors">Privacy</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Terms</a>
+          <a href="#" class="hover:text-slate-300 transition-colors">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+ 
+  <div id="course-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'course-modal')">
+    <div id="course-modal-panel" class="modal-panel bg-white dark:bg-[#0D1120] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span id="modal-course-badge" class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 mb-2"></span>
+          <h3 id="modal-course-title" class="font-display font-extrabold text-2xl text-slate-900 dark:text-white"></h3>
+        </div>
+        <button onclick="closeModal('course-modal')" class="p-2 text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modal-course-desc" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+      <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 mb-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Included Modules</p>
+        <ul id="modal-course-modules" class="space-y-2 text-sm text-slate-700 dark:text-slate-200"></ul>
+      </div>
+      <div class="flex items-center justify-end gap-3">
+        <button onclick="closeModal('course-modal')" class="px-4 py-2.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl">Close</button>
+        <button onclick="closeModal('course-modal'); openAuthModal('trial')" class="btn-shimmer px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">
+          Start Learning Track
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="search-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-start justify-center bg-slate-950/65 backdrop-blur-xs p-4 pt-20" onclick="closeModalOnBackdrop(event, 'search-modal')">
+    <div id="search-modal-panel" class="modal-panel bg-white dark:bg-[#0D1120] rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center gap-3 px-3 py-2 border-b border-slate-200 dark:border-slate-800">
+        <i data-lucide="search" class="w-5 h-5 text-slate-400"></i>
+        <input id="search-input" oninput="renderSearchResults()" type="text" placeholder="Search courses, skills, or mentors..." class="w-full text-sm bg-transparent text-slate-900 dark:text-white focus:outline-none" />
+        <button onclick="closeModal('search-modal')" class="text-xs font-semibold text-slate-400 hover:text-slate-700 dark:hover:text-white px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">ESC</button>
+      </div>
+      <div id="search-results" class="mt-3 max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800"></div>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'auth-modal')">
+    <div id="auth-modal-panel" class="modal-panel bg-white dark:bg-[#0D1120] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="auth-modal-title" class="font-display font-extrabold text-xl text-slate-900 dark:text-white">Start your 7-day free trial</h3>
+        <button onclick="closeModal('auth-modal')" class="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="auth-modal-sub" class="text-xs text-slate-500 dark:text-slate-400 mb-5">No credit card charged during your trial. Cancel anytime.</p>
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Work or Personal Email</label>
+          <input type="email" required placeholder="alex@example.com" class="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-indigo-500" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-shimmer w-full py-3 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl">
+          Continue
+        </button>
+        <p id="auth-feedback" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium hidden text-center"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="demo-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4" onclick="closeModalOnBackdrop(event, 'demo-modal')">
+    <div id="demo-modal-panel" class="modal-panel bg-slate-900 text-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-slate-800">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Lumina Interactive Walkthrough</span>
+        <button onclick="closeModal('demo-modal')" class="p-1.5 text-slate-400 hover:text-white rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="aspect-video rounded-2xl bg-gradient-to-br from-indigo-950 via-slate-900 to-violet-950 border border-slate-800 flex flex-col items-center justify-center text-center p-6">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-600/25 border border-indigo-400/40 flex items-center justify-center mb-4">
+          <i data-lucide="play-circle" class="w-8 h-8 text-indigo-300"></i>
+        </div>
+        <h4 class="font-display font-bold text-xl mb-2">Build, Get Reviewed, Ship Faster</h4>
+        <p class="text-sm text-slate-300 max-w-md">
+          Every module pairs short visual walkthroughs with live coding/design sandboxes and direct feedback from senior practitioners.
+        </p>
+      </div>
+    </div>
+  </div>
+
+ 
+  <script>
+    const COURSES = [
+      {
+        id: 1,
+        title: "Design Systems & UI Architecture",
+        category: "design",
+        categoryLabel: "UI/UX Design",
+        level: "Intermediate",
+        duration: "8 weeks",
+        lessons: 42,
+        rating: "4.9",
+        instructor: "Maya Lin • Staff UI Architect",
+        description: "Architect multi-brand design tokens, accessible component APIs, and scalable documentation in Figma and code.",
+        modules: ["Semantic Token Foundations", "Accessible Primitives & Focus", "Component Variants & Docs", "Capstone: Multi-Theme Kit"]
+      },
+      {
+        id: 2,
+        title: "Full-Stack TypeScript & Next.js",
+        category: "dev",
+        categoryLabel: "Full-Stack Dev",
+        level: "Intermediate",
+        duration: "10 weeks",
+        lessons: 56,
+        rating: "4.9",
+        instructor: "Liam O'Connor • Principal Engineer",
+        description: "Build resilient web apps with end-to-end type safety, relational databases, authentication, and edge caching.",
+        modules: ["Type-Safe APIs & Schema Design", "Auth, Roles & Rate Limiting", "Optimistic UI & Caching", "Capstone: Collaborative SaaS"]
+      },
+      {
+        id: 3,
+        title: "Applied AI & RAG Systems",
+        category: "ai",
+        categoryLabel: "Data & AI",
+        level: "Intermediate",
+        duration: "6 weeks",
+        lessons: 34,
+        rating: "4.8",
+        instructor: "Dr. Tariq Hassan • Applied AI Lead",
+        description: "Design reliable retrieval-augmented pipelines, structured outputs, evals, and low-latency AI user interfaces.",
+        modules: ["Chunking, Embeddings & Hybrid Search", "Structured Tool & Agent Workflows", "Automated Evals & Guardrails", "Capstone: Domain Copilot"]
+      },
+      {
+        id: 4,
+        title: "Product Strategy & Growth Metrics",
+        category: "product",
+        categoryLabel: "Product Management",
+        level: "All Levels",
+        duration: "6 weeks",
+        lessons: 30,
+        rating: "4.9",
+        instructor: "Claire Bennett • VP of Product",
+        description: "Turn ambiguous user problems into sharp PRDs, retention experiments, and cross-functional roadmaps.",
+        modules: ["Problem Discovery & JTBD", "Activation & Retention Loops", "Experimentation & Tradeoffs", "Capstone: Product Launch Deck"]
+      },
+      {
+        id: 5,
+        title: "Interactive Motion & Micro-UX",
+        category: "design",
+        categoryLabel: "UI/UX Design",
+        level: "Beginner",
+        duration: "5 weeks",
+        lessons: 28,
+        rating: "4.9",
+        instructor: "Noah Takahashi • Motion Designer",
+        description: "Craft purposeful transitions, spring physics, and tactile state feedback that clarify product hierarchy.",
+        modules: ["Timing, Easing & Spring Curves", "Layout & Shared-Element Motion", "Reduced Motion & Performance", "Capstone: Animated App Shell"]
+      },
+      {
+        id: 6,
+        title: "SQL, Analytics & Data Pipelines",
+        category: "ai",
+        categoryLabel: "Data & AI",
+        level: "Beginner",
+        duration: "7 weeks",
+        lessons: 38,
+        rating: "4.8",
+        instructor: "Sofia Alvarez • Senior Data Engineer",
+        description: "Write clean analytical SQL, model clean warehouse tables, and build executive metric dashboards.",
+        modules: ["Window Functions & CTEs", "Dimensional Data Modeling", "Cohort & Funnel Analysis", "Capstone: Growth Dashboard"]
+      }
+    ];
+
+    const HERO_LESSONS = [
+      {
+        badge: "Module 01 • Token Architecture",
+        time: "08:42 / 14:20",
+        title: "Multi-Brand Semantic Color Tokens",
+        desc: "Building dark/light theme parity with Figma Variables & CSS custom properties.",
+        progress: "62%"
+      },
+      {
+        badge: "Module 02 • Accessibility",
+        time: "05:18 / 12:15",
+        title: "Accessible Component API Design",
+        desc: "ARIA patterns, keyboard navigation, and crisp focus-visible states.",
+        progress: "44%"
+      },
+      {
+        badge: "Module 03 • Motion Craft",
+        time: "11:05 / 16:40",
+        title: "Micro-Interactions & Spring Physics",
+        desc: "Choreographing responsive UI feedback without slowing perceived speed.",
+        progress: "78%"
+      }
+    ];
+
+    const HOME_TABS = [
+      {
+        badge: "Step 1 • Build Inside Live Sandboxes",
+        title: "Test design tokens, UI motion, and code directly in your browser",
+        desc: "Every lesson opens an instant interactive canvas so you apply concepts as soon as you learn them—no local setup friction or blank-page paralysis.",
+        metricLabel: "Weekly Build Velocity",
+        metricVal: "+42% vs Cohort Avg",
+        barText: "88%",
+        barWidth: "88%",
+        footnote: "Includes starter templates, accessibility checklists, and instant preview links."
+      },
+      {
+        badge: "Step 2 • Actionable Mentor Critiques",
+        title: "Get structured feedback from senior engineers, designers & PMs",
+        desc: "Submit milestones as you go and receive detailed notes on polish, edge cases, and architecture before moving to the next sprint.",
+        metricLabel: "Average Critique Turnaround",
+        metricVal: "< 18 Hours",
+        barText: "96%",
+        barWidth: "96%",
+        footnote: "Line-by-line review comments paired with optional 1-on-1 office hours."
+      },
+      {
+        badge: "Step 3 • Verified Portfolio & Hiring",
+        title: "Graduate with live deployed projects recruiters can inspect",
+        desc: "Turn capstones into documented case studies backed by a verifiable Lumina credential and warm introductions to hiring partners.",
+        metricLabel: "Alumni Portfolio Readiness",
+        metricVal: "3.4x Faster",
+        barText: "92%",
+        barWidth: "92%",
+        footnote: "Shareable case-study links and verified skill transcripts included."
+      }
+    ];
+
+    let currentFilter = "all";
+    let isHeroPlaying = true;
+    let activeHeroLesson = 0;
+
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const iconName = isDark ? "moon" : "sun";
+      const label = document.getElementById("theme-label");
+      const wrap = document.getElementById("theme-icon-wrap");
+
+      if (wrap) {
+        wrap.style.transform = isDark ? "rotate(360deg) scale(1.08)" : "rotate(0deg) scale(1)";
+      }
+      if (label) {
+        label.textContent = isDark ? "Dark" : "Light";
+      }
+
+      const desktopIcon = document.getElementById("theme-icon");
+      const mobileIcon = document.getElementById("mobile-theme-icon");
+      if (desktopIcon) desktopIcon.setAttribute("data-lucide", iconName);
+      if (mobileIcon) mobileIcon.setAttribute("data-lucide", iconName);
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.classList.toggle("dark");
+      try {
+        localStorage.setItem("lumina-theme", root.classList.contains("dark") ? "dark" : "light");
+      } catch (e) {}
+      syncThemeIcons();
+    }
+
+    function switchHomeTab(index) {
+      const tab = HOME_TABS[index];
+      const stage = document.getElementById("home-tab-stage");
+      const card = document.getElementById("home-stage-card");
+
+      document.querySelectorAll(".home-tab-btn").forEach((btn, i) => {
+        if (i === index) {
+          btn.className = "home-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition-all";
+        } else {
+          btn.className = "home-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all";
+        }
+      });
+
+      stage.style.opacity = "0";
+      card.style.transform = "translateY(8px) scale(0.99)";
+
+      setTimeout(() => {
+        document.getElementById("home-stage-badge").textContent = tab.badge;
+        document.getElementById("home-stage-title").textContent = tab.title;
+        document.getElementById("home-stage-desc").textContent = tab.desc;
+        document.getElementById("home-stage-metric-label").textContent = tab.metricLabel;
+        document.getElementById("home-stage-metric-val").textContent = tab.metricVal;
+        document.getElementById("home-stage-bar-text").textContent = tab.barText;
+        document.getElementById("home-stage-bar").style.width = tab.barWidth;
+        document.getElementById("home-stage-footnote").textContent = tab.footnote;
+
+        stage.style.opacity = "1";
+        card.style.transform = "translateY(0) scale(1)";
+      }, 150);
+    }
+
+    function badgeColorClass(cat) {
+      const map = {
+        design: "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200/70 dark:border-indigo-500/30",
+        dev: "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/70 dark:border-emerald-500/30",
+        ai: "bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 border-violet-200/70 dark:border-violet-500/30",
+        product: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-200/70 dark:border-amber-500/30"
+      };
+      return map[cat] || "bg-slate-100 text-slate-700";
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("courses-grid");
+      const filtered = currentFilter === "all"
+        ? COURSES
+        : COURSES.filter(c => c.category === currentFilter);
+
+      grid.style.opacity = "0";
+      setTimeout(() => {
+        grid.innerHTML = filtered.map((course, idx) => `
+          <article class="spotlight-card reveal-up is-visible rounded-3xl bg-white dark:bg-[#0D1120] border border-slate-200/90 dark:border-slate-800 p-6 flex flex-col justify-between shadow-2xs hover:border-indigo-300/80 dark:hover:border-indigo-500/50" style="transition-delay:${idx * 55}ms">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeColorClass(course.category)}">
+                  ${course.categoryLabel}
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-slate-800 dark:text-slate-100">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                  ${course.rating}
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">${course.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">${course.description}</p>
+            </div>
+
+            <div class="relative z-10 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4">
+                <span>${course.duration} • ${course.lessons} lessons</span>
+                <span class="font-medium text-slate-700 dark:text-slate-200">${course.level}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-400 truncate">${course.instructor}</span>
+                <button onclick="openCourseModal(${course.id})" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 shrink-0">
+                  <span>Syllabus</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        lucide.createIcons();
+        bindSpotlightEffects();
+        grid.style.opacity = "1";
+      }, 140);
+    }
+
+    function updateGlidingPill(btn) {
+      const pill = document.getElementById("filter-gliding-pill");
+      if (!pill || !btn) return;
+      pill.style.width = `${btn.offsetWidth}px`;
+      pill.style.transform = `translateX(${btn.offsetLeft - 6}px)`;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("text-white");
+          b.classList.add("text-slate-600", "dark:text-slate-300", "hover:text-slate-900", "dark:hover:text-white");
+        });
+        btn.classList.remove("text-slate-600", "dark:text-slate-300", "hover:text-slate-900", "dark:hover:text-white");
+        btn.classList.add("text-white");
+        updateGlidingPill(btn);
+        renderCourses();
+      });
+    });
+
+    function selectHeroLesson(index) {
+      activeHeroLesson = index;
+      const lesson = HERO_LESSONS[index];
+      const visual = document.getElementById("hero-lesson-visual");
+      visual.style.opacity = "0";
+      visual.style.transform = "translateY(6px)";
+
+      setTimeout(() => {
+        document.getElementById("hero-lesson-badge").textContent = lesson.badge;
+        document.getElementById("hero-lesson-time").textContent = lesson.time;
+        document.getElementById("hero-lesson-title").textContent = lesson.title;
+        document.getElementById("hero-lesson-desc").textContent = lesson.desc;
+        document.getElementById("hero-progress-bar").style.width = lesson.progress;
+        visual.style.opacity = "1";
+        visual.style.transform = "translateY(0)";
+      }, 150);
+
+      document.querySelectorAll(".hero-lesson-item").forEach((item, i) => {
+        const badge = item.querySelector("span:last-child");
+        if (i === index) {
+          item.className = "hero-lesson-item w-full flex items-center justify-between p-3 rounded-xl border border-indigo-200 dark:border-indigo-500/40 bg-indigo-50/70 dark:bg-indigo-500/10 text-left transition-all";
+          badge.className = "text-xs font-medium text-indigo-600 dark:text-indigo-400 shrink-0";
+          badge.textContent = "Active";
+        } else {
+          item.className = "hero-lesson-item w-full flex items-center justify-between p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-left transition-all";
+          badge.className = "text-xs text-slate-400 shrink-0";
+          badge.textContent = HERO_LESSONS[i].time.split(" / ")[1];
+        }
+      });
+    }
+
+    function toggleHeroPlay() {
+      isHeroPlaying = !isHeroPlaying;
+      const text = document.getElementById("hero-play-text");
+      const btn = document.getElementById("hero-play-btn");
+      text.textContent = isHeroPlaying ? "Playing Preview" : "Paused";
+      btn.innerHTML = isHeroPlaying
+        ? '<i data-lucide="pause-circle" class="w-4 h-4 text-indigo-400"></i><span id="hero-play-text">Playing Preview</span>'
+        : '<i data-lucide="play-circle" class="w-4 h-4 text-indigo-400"></i><span id="hero-play-text">Paused</span>';
+      lucide.createIcons();
+    }
+
+    const tiltCard = document.getElementById("hero-tilt-card");
+    if (tiltCard && window.matchMedia("(hover: hover)").matches) {
+      tiltCard.addEventListener("mousemove", (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg)`;
+      });
+      tiltCard.addEventListener("mouseleave", () => {
+        tiltCard.style.transform = "rotateX(0deg) rotateY(0deg)";
+      });
+    }
+
+    function bindSpotlightEffects() {
+      document.querySelectorAll(".spotlight-card").forEach(card => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = "true";
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById("scroll-progress-bar").style.width = `${progress}%`;
+
+      const nav = document.getElementById("navbar");
+      if (scrollTop > 12) {
+        nav.classList.add("shadow-sm");
+      } else {
+        nav.classList.remove("shadow-sm");
+      }
+    }, { passive: true });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          const counter = entry.target.querySelector("[data-counter]");
+          if (counter && !counter.dataset.animated) {
+            animateCounter(counter);
+          }
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function animateCounter(el) {
+      el.dataset.animated = "true";
+      const target = parseInt(el.dataset.counter, 10);
+      const suffix = el.dataset.suffix || "";
+      const duration = 1100;
+      const start = performance.now();
+
+      function tick(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${Math.round(eased * target)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function setBilling(cycle) {
+      const btnMonthly = document.getElementById("btn-monthly");
+      const btnAnnual = document.getElementById("btn-annual");
+      const isAnnual = cycle === "annual";
+
+      btnMonthly.className = isAnnual
+        ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all"
+        : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs transition-all";
+
+      btnAnnual.className = isAnnual
+        ? "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-2xs transition-all flex items-center gap-2"
+        : "px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-2";
+
+      document.getElementById("price-starter").textContent = isAnnual ? "$20" : "$29";
+      document.getElementById("price-pro").textContent = isAnnual ? "$41" : "$59";
+      document.getElementById("price-teams").textContent = isAnnual ? "$69" : "$99";
+    }
+
+    function toggleFaq(button) {
+      const item = button.closest(".faq-item");
+      const isOpen = item.classList.contains("active");
+      document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("active"));
+      if (!isOpen) item.classList.add("active");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+    }
+
+    function openModal(id) {
+      const backdrop = document.getElementById(id);
+      const panel = document.getElementById(`${id}-panel`);
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+      requestAnimationFrame(() => {
+        backdrop.classList.add("is-open");
+        panel.classList.add("is-open");
+      });
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const backdrop = document.getElementById(id);
+      const panel = document.getElementById(`${id}-panel`);
+      backdrop.classList.remove("is-open");
+      panel.classList.remove("is-open");
+      setTimeout(() => {
+        backdrop.classList.add("hidden");
+        backdrop.classList.remove("flex");
+      }, 240);
+    }
+
+    function closeModalOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    function openCourseModal(id) {
+      const course = COURSES.find(c => c.id === id);
+      if (!course) return;
+      document.getElementById("modal-course-badge").textContent = `${course.categoryLabel} • ${course.duration}`;
+      document.getElementById("modal-course-title").textContent = course.title;
+      document.getElementById("modal-course-desc").textContent = course.description;
+      document.getElementById("modal-course-modules").innerHTML = course.modules
+        .map(m => `<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0"></i><span>${m}</span></li>`)
+        .join("");
+      openModal("course-modal");
+    }
+
+    function openSearchModal() {
+      openModal("search-modal");
+      setTimeout(() => {
+        const input = document.getElementById("search-input");
+        input.value = "";
+        input.focus();
+        renderSearchResults();
+      }, 80);
+    }
+
+    function renderSearchResults() {
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const matches = COURSES.filter(c =>
+        c.title.toLowerCase().includes(q) ||
+        c.categoryLabel.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q)
+      );
+      const container = document.getElementById("search-results");
+      if (!matches.length) {
+        container.innerHTML = `<p class="py-6 text-center text-sm text-slate-400">No courses match "${q}".</p>`;
+        return;
+      }
+      container.innerHTML = matches.map(c => `
+        <button onclick="closeModal('search-modal'); openCourseModal(${c.id})" class="w-full py-3 px-3 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/70 rounded-xl transition-colors">
+          <div>
+            <p class="text-sm font-semibold text-slate-900 dark:text-white">${c.title}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${c.categoryLabel} • ${c.duration}</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </button>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    function openAuthModal(mode = "trial", plan = "") {
+      const title = document.getElementById("auth-modal-title");
+      const sub = document.getElementById("auth-modal-sub");
+      const feedback = document.getElementById("auth-feedback");
+      feedback.classList.add("hidden");
+
+      if (mode === "login") {
+        title.textContent = "Welcome back to Lumina";
+        sub.textContent = "Sign in to access your active tracks, notes, and mentor feedback.";
+      } else {
+        title.textContent = plan ? `Start ${plan} free trial` : "Start your 7-day free trial";
+        sub.textContent = "No credit card charged during your trial. Cancel anytime.";
+      }
+      openModal("auth-modal");
+    }
+
+    function openDemoModal() {
+      openModal("demo-modal");
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const feedback = document.getElementById("auth-feedback");
+      feedback.textContent = "Workspace ready! Redirecting to your learning dashboard...";
+      feedback.classList.remove("hidden");
+      setTimeout(() => closeModal("auth-modal"), 1100);
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const msg = document.getElementById("newsletter-msg");
+      msg.textContent = "You're subscribed! Watch your inbox on Tuesday.";
+      msg.classList.remove("hidden");
+      e.target.reset();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === "Escape") {
+        ["course-modal", "search-modal", "auth-modal", "demo-modal"].forEach(closeModal);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      syncThemeIcons();
+      renderCourses();
+      bindSpotlightEffects();
+      document.querySelectorAll(".reveal-up, .reveal-scale").forEach(el => revealObserver.observe(el));
+      const firstFilter = document.querySelector('.filter-btn[data-filter="all"]');
+      setTimeout(() => updateGlidingPill(firstFilter), 50);
+    });
+
+    window.addEventListener("resize", () => {
+      const activeBtn = document.querySelector(`.filter-btn[data-filter="${currentFilter}"]`);
+      updateGlidingPill(activeBtn);
+    });
+  </script>
+</body>
+</html>
+ 
